@@ -1,13 +1,97 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+
+*,*::after,*::before{
+  box-sizing: border-box;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+.App{
+  display: flex;
+  align-items: center;  
+  justify-content: center;
+  flex-direction: column;
+}
+
+.inputDoubleRangeBlock__inputsBlock{
+  position: relative;
+  width: 450px;
+  height: 100px;
+  border:1px solid black;
+}
+
+.inputDoubleRangeBlock__inputRange{
+  appearance: none;
+  width: 100%;
+  outline: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  margin: auto; /* в данном случае используется margin:auto,чтобы поставить элемент по середине по горизонтали родительского элемента,так как в данном случае указали top:0 и bottom:0 */
+  background-color: transparent;
+  pointer-events: none; /* указываем это свойство,чтобы не срабатывало нажатие на инпут и тд,если это не указать,то тогда будет работать один инпут из двух и это будет не правильно работать */
+}
+
+.inputDoubleRangeBlock__inputsBlock-sliderTrack{
+  width: 100%;
+  height: 5px;
+  background-color: #d5d5d5;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  margin: auto; 
+  border-radius: 5px;
+}
+
+.inputDoubleRangeBlock__inputRange::-webkit-slider-runnable-track{
+  appearance: none;
+  -webkit-appearance: none;
+  height: 5px;
+}
+
+.inputDoubleRangeBlock__inputRange::-moz-range-track{
+  -moz-appearance: none;
+  appearance: none;
+  height: 5px;
+}
+
+.inputDoubleRangeBlock__inputRange::-ms-track{
+  appearance: none;
+  height: 5px;
+}
+
+.inputDoubleRangeBlock__inputRange::-webkit-slider-thumb{
+  -webkit-appearance: none;
+  appearance: none;
+  height: 25px;
+  width: 25px;
+  background-color: #3264fe;
+  cursor: pointer;
+  border-radius: 10px;
+  pointer-events: auto;
+  position: relative;
+  top: -9px;
+}
+
+.inputDoubleRangeBlock__inputRange::-moz-range-thumb{
+  -webkit-appearance: none;
+  appearance: none;
+  height: 25px;
+  width: 25px;
+  cursor: pointer;
+  border-radius: 50%;
+  background-color: #3264fe;
+  pointer-events: auto;
+}
+
+.inputDoubleRangeBlock__inputRange::-ms-thumb{
+  appearance: none;
+  height: 25px;
+  width: 25px;
+  cursor: pointer;
+  border-radius: 50%;
+  background-color: #3264fe;
+  pointer-events: auto;
+}
+
+.inputDoubleRangeBlock__inputRange:active::-webkit-slider-thumb{
+  background-color: #fff;
+  border:3px solid #3264fe;
 }
