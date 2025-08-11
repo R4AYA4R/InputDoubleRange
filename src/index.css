@@ -68,6 +68,7 @@
   pointer-events: auto;
   position: relative;
   top: -9px;
+  z-index: 5; /* обязательно указываем z-index у ползунка(thumb) первого и второго инпутов больше,чем у ползунка третьего инпута,иначе ползунок третьего инпута будет загораживать ползунки второго и первого инпутов */ 
 }
 
 .inputDoubleRangeBlock__inputRange::-moz-range-thumb{
@@ -79,6 +80,7 @@
   border-radius: 50%;
   background-color: #3264fe;
   pointer-events: auto;
+  z-index: 5; /* обязательно указываем z-index у ползунка(thumb) первого и второго инпутов больше,чем у ползунка третьего инпута,иначе ползунок третьего инпута будет загораживать ползунки второго и первого инпутов */ 
 }
 
 .inputDoubleRangeBlock__inputRange::-ms-thumb{
@@ -89,9 +91,23 @@
   border-radius: 50%;
   background-color: #3264fe;
   pointer-events: auto;
+  z-index: 5; /* обязательно указываем z-index у ползунка(thumb) первого и второго инпутов больше,чем у ползунка третьего инпута,иначе ползунок третьего инпута будет загораживать ползунки второго и первого инпутов */ 
 }
 
 .inputDoubleRangeBlock__inputRange:active::-webkit-slider-thumb{
   background-color: #fff;
   border:3px solid #3264fe;
+}
+
+
+.inputDoubleRangeBlock__inputRangeClick{
+  pointer-events: auto; /* указываем для третьего инпута это свойство,чтобы срабатывало событие клика по этому инпуту,чтобы сделать возможность клика по этому инпуту-слайдеру */
+}
+
+.inputDoubleRangeBlock__inputRangeClick::-webkit-slider-thumb{
+  /* display: none; */ /* не указываем здесь display:none,так как тогда вообще не будет работать этот третий инпут */ 
+  appearance: none;
+  z-index: 2; /* обязательно указываем z-index у ползунка(thumb) третьего инпута меньше,чем у ползунков первого и второго инпутов,иначе ползунок третьего инпута будет загораживать ползунки второго и первого инпутов */ 
+  opacity: 0; /* указываем opacity:0,чтобы скрыть этот ползунок третьего инпута,иначе он не убирается,даже если указали appearance:none */
+  pointer-events: none; /* указываем это свойство,чтобы ползунок у этого третьего инпута не реагировал на наведение мыши и тд */
 }
